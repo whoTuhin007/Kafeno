@@ -1,0 +1,169 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ==========================================================
+   Kafeno Café & Bistro — Design System
+   Palette: Warm white · Beige · Sage green · Light blue
+   All colors HSL only.
+   ========================================================== */
+
+@layer base {
+  :root {
+    /* Surfaces */
+    --background: 38 35% 97%;          /* warm off-white */
+    --foreground: 30 18% 14%;          /* deep coffee ink */
+
+    --card: 0 0% 100%;
+    --card-foreground: 30 18% 14%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 30 18% 14%;
+
+    /* Brand: Sage green = primary */
+    --primary: 95 18% 42%;
+    --primary-foreground: 38 35% 97%;
+    --primary-soft: 95 22% 88%;
+
+    /* Beige cream = secondary */
+    --secondary: 36 38% 90%;
+    --secondary-foreground: 30 18% 14%;
+
+    /* Light blue = accent */
+    --accent: 200 45% 82%;
+    --accent-foreground: 200 60% 18%;
+    --accent-soft: 200 50% 94%;
+
+    /* Cream surface for sections */
+    --cream: 36 40% 94%;
+    --cream-foreground: 30 18% 14%;
+
+    --muted: 36 22% 93%;
+    --muted-foreground: 30 10% 42%;
+
+    --destructive: 0 65% 50%;
+    --destructive-foreground: 38 35% 97%;
+
+    --success: 140 45% 38%;
+    --success-foreground: 38 35% 97%;
+
+    --warning: 35 85% 55%;
+    --warning-foreground: 30 18% 14%;
+
+    --border: 36 20% 86%;
+    --input: 36 20% 88%;
+    --ring: 95 18% 42%;
+
+    --radius: 0.75rem;
+
+    /* Gradients */
+    --gradient-hero: linear-gradient(180deg, hsl(38 35% 97% / 0.4) 0%, hsl(36 38% 90% / 0.7) 100%);
+    --gradient-cream: linear-gradient(135deg, hsl(36 40% 94%) 0%, hsl(38 35% 97%) 100%);
+    --gradient-sage: linear-gradient(135deg, hsl(95 18% 42%) 0%, hsl(95 22% 52%) 100%);
+    --gradient-overlay: linear-gradient(180deg, hsl(30 18% 14% / 0) 0%, hsl(30 18% 14% / 0.55) 100%);
+
+    /* Shadows */
+    --shadow-soft: 0 2px 12px -2px hsl(30 18% 14% / 0.08);
+    --shadow-elegant: 0 12px 40px -12px hsl(30 18% 14% / 0.18);
+    --shadow-glow: 0 0 0 1px hsl(95 18% 42% / 0.1), 0 8px 30px -8px hsl(95 18% 42% / 0.25);
+
+    /* Transitions */
+    --transition-base: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-smooth: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+
+    /* Sidebar (admin) */
+    --sidebar-background: 36 40% 96%;
+    --sidebar-foreground: 30 18% 20%;
+    --sidebar-primary: 95 18% 42%;
+    --sidebar-primary-foreground: 38 35% 97%;
+    --sidebar-accent: 36 30% 92%;
+    --sidebar-accent-foreground: 30 18% 14%;
+    --sidebar-border: 36 20% 86%;
+    --sidebar-ring: 95 18% 42%;
+  }
+
+  .dark {
+    --background: 30 15% 8%;
+    --foreground: 38 30% 94%;
+    --card: 30 15% 11%;
+    --card-foreground: 38 30% 94%;
+    --popover: 30 15% 11%;
+    --popover-foreground: 38 30% 94%;
+    --primary: 95 22% 58%;
+    --primary-foreground: 30 15% 8%;
+    --primary-soft: 95 18% 22%;
+    --secondary: 30 15% 16%;
+    --secondary-foreground: 38 30% 94%;
+    --accent: 200 35% 60%;
+    --accent-foreground: 30 15% 8%;
+    --accent-soft: 200 25% 22%;
+    --cream: 30 15% 14%;
+    --cream-foreground: 38 30% 94%;
+    --muted: 30 15% 16%;
+    --muted-foreground: 38 15% 65%;
+    --destructive: 0 60% 45%;
+    --destructive-foreground: 38 30% 94%;
+    --success: 140 35% 50%;
+    --success-foreground: 30 15% 8%;
+    --warning: 35 75% 60%;
+    --warning-foreground: 30 15% 8%;
+    --border: 30 15% 20%;
+    --input: 30 15% 20%;
+    --ring: 95 22% 58%;
+    --sidebar-background: 30 15% 10%;
+    --sidebar-foreground: 38 30% 90%;
+    --sidebar-primary: 95 22% 58%;
+    --sidebar-primary-foreground: 30 15% 8%;
+    --sidebar-accent: 30 15% 16%;
+    --sidebar-accent-foreground: 38 30% 94%;
+    --sidebar-border: 30 15% 18%;
+    --sidebar-ring: 95 22% 58%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', system-ui, sans-serif;
+    font-feature-settings: 'ss01', 'cv11';
+  }
+  h1, h2, h3, h4, h5 {
+    font-family: 'Fraunces', 'Cormorant Garamond', Georgia, serif;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+  }
+}
+
+@layer components {
+  .container-cafe {
+    @apply mx-auto w-full max-w-6xl px-5 sm:px-6 lg:px-8;
+  }
+  .section-padding {
+    @apply py-16 sm:py-20 lg:py-28;
+  }
+  .text-display {
+    font-family: 'Fraunces', Georgia, serif;
+    font-weight: 400;
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+  }
+  .text-eyebrow {
+    @apply uppercase tracking-[0.18em] text-xs font-medium text-muted-foreground;
+  }
+}
+
+@layer utilities {
+  .bg-gradient-hero { background: var(--gradient-hero); }
+  .bg-gradient-cream { background: var(--gradient-cream); }
+  .bg-gradient-sage { background: var(--gradient-sage); }
+  .shadow-soft { box-shadow: var(--shadow-soft); }
+  .shadow-elegant { box-shadow: var(--shadow-elegant); }
+  .shadow-glow { box-shadow: var(--shadow-glow); }
+  .transition-base { transition: var(--transition-base); }
+  .transition-smooth { transition: var(--transition-smooth); }
+}
